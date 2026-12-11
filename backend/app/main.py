@@ -9,6 +9,8 @@ from backend.app.api.routes import (
     health,
     companies,
     market_symbols,
+    data_sources,
+    price_history
 )
 from backend.app.core.config import get_settings
 import logging
@@ -58,6 +60,8 @@ app.add_exception_handler(
 app.include_router(health.router)
 app.include_router(companies.router)
 app.include_router(market_symbols.router)
+app.include_router(data_sources.router)
+app.include_router(price_history.router)
 
 
 

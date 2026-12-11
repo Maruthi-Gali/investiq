@@ -11,7 +11,12 @@ from backend.app.core.database import Base, get_db
 from backend.app.main import app
 
 # Import models so SQLAlchemy registers their tables.
-from backend.app.models import Company, MarketSymbol
+from backend.app.models import (
+    Company,
+    MarketSymbol,
+    DataSource,
+    PriceHistory,
+)
 
 
 settings = get_settings()

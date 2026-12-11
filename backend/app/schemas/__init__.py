@@ -10,6 +10,18 @@ from backend.app.schemas.market_symbol import (
     MarketSymbolResponse,
 )
 
+from backend.app.schemas.data_source import (
+    DataSourceCreate,
+    DataSourceUpdate,
+    DataSourceResponse,
+)
+
+from backend.app.schemas.price_history import (
+    PriceHistoryCreate,
+    PriceHistoryUpdate,
+    PriceHistoryResponse,
+)
+
 __all__ = [
     "CompanyCreate",
     "CompanyResponse",
@@ -17,4 +29,10 @@ __all__ = [
     "MarketSymbolCreate",
     "MarketSymbolUpdate",
     "MarketSymbolResponse",
+    "DataSourceCreate",
+    "DataSourceUpdate",
+    "DataSourceResponse",
+    "PriceHistoryCreate",
+    "PriceHistoryUpdate",
+    "PriceHistoryResponse"
 ]

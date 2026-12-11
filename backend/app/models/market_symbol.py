@@ -71,3 +71,9 @@ class MarketSymbol(Base):
         "Company",
         back_populates="market_symbols",
     )
+
+    price_history = relationship(
+    "PriceHistory",
+    back_populates="market_symbol",
+    cascade="all, delete-orphan",
+    )

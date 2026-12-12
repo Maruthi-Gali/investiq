@@ -10,7 +10,8 @@ from backend.app.api.routes import (
     companies,
     market_symbols,
     data_sources,
-    price_history
+    price_history,
+    market_data
 )
 from backend.app.core.config import get_settings
 import logging
@@ -62,6 +63,7 @@ app.include_router(companies.router)
 app.include_router(market_symbols.router)
 app.include_router(data_sources.router)
 app.include_router(price_history.router)
+app.include_router(market_data.router)
 
 
 

@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     DATABASE_USER: str = "investiq_app"
     DATABASE_PASSWORD: str
 
+        # Market Data Configuration
+    INDIA_MARKET_DATA_PROVIDER: str = "MOCK"
+    US_MARKET_DATA_PROVIDER: str = "MOCK"
+
+    MARKET_DATA_TIMEOUT: int = 30
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

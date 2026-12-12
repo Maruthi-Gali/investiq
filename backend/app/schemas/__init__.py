@@ -22,6 +22,11 @@ from backend.app.schemas.price_history import (
     PriceHistoryResponse,
 )
 
+from backend.app.schemas.market_data import (
+    HistoricalPriceIngestionRequest,
+    HistoricalPriceIngestionResponse,
+)
+
 __all__ = [
     "CompanyCreate",
     "CompanyResponse",
@@ -34,5 +39,7 @@ __all__ = [
     "DataSourceResponse",
     "PriceHistoryCreate",
     "PriceHistoryUpdate",
-    "PriceHistoryResponse"
+    "PriceHistoryResponse",
+    "HistoricalPriceIngestionRequest",
+    "HistoricalPriceIngestionResponse",
 ]

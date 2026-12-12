@@ -18,8 +18,11 @@ class Settings(BaseSettings):
         # Market Data Configuration
     INDIA_MARKET_DATA_PROVIDER: str = "MOCK"
     US_MARKET_DATA_PROVIDER: str = "MOCK"
-
     MARKET_DATA_TIMEOUT: int = 30
+
+    # Stock discovery providers
+    INDIA_STOCK_DISCOVERY_PROVIDER: str = "MOCK"
+    US_STOCK_DISCOVERY_PROVIDER: str = "MOCK"
 
     model_config = SettingsConfigDict(
         env_file=".env",

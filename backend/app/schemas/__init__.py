@@ -27,6 +27,10 @@ from backend.app.schemas.market_data import (
     HistoricalPriceIngestionResponse,
 )
 
+from backend.app.schemas.stock_discovery import (
+    StockDiscoveryResponse,
+)
+
 __all__ = [
     "CompanyCreate",
     "CompanyResponse",
@@ -42,4 +46,5 @@ __all__ = [
     "PriceHistoryResponse",
     "HistoricalPriceIngestionRequest",
     "HistoricalPriceIngestionResponse",
+    "StockDiscoveryResponse",
 ]

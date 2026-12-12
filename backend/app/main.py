@@ -11,7 +11,8 @@ from backend.app.api.routes import (
     market_symbols,
     data_sources,
     price_history,
-    market_data
+    market_data,
+    stock_discovery
 )
 from backend.app.core.config import get_settings
 import logging
@@ -64,6 +65,11 @@ app.include_router(market_symbols.router)
 app.include_router(data_sources.router)
 app.include_router(price_history.router)
 app.include_router(market_data.router)
+app.include_router(
+    stock_discovery.router,
+    prefix="/api/v1/stock-discovery",
+    tags=["Stock Discovery"],
+)
 
 
 

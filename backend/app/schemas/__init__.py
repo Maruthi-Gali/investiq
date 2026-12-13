@@ -31,6 +31,17 @@ from backend.app.schemas.stock_discovery import (
     StockDiscoveryResponse,
 )
 
+from backend.app.schemas.financial_metric import (
+    FinancialMetricCreate,
+    FinancialMetricUpdate,
+    FinancialMetricResponse,
+)
+
+from backend.app.schemas.quantitative_analysis import (
+    DailyReturnResponse,
+    QuantitativeAnalysisResponse,
+)
+
 __all__ = [
     "CompanyCreate",
     "CompanyResponse",
@@ -47,4 +58,9 @@ __all__ = [
     "HistoricalPriceIngestionRequest",
     "HistoricalPriceIngestionResponse",
     "StockDiscoveryResponse",
+    "FinancialMetricCreate",
+    "FinancialMetricUpdate",
+    "FinancialMetricResponse",
+    "DailyReturnResponse",
+    "QuantitativeAnalysisResponse",
 ]

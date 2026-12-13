@@ -8,7 +8,6 @@ from sqlalchemy import (
     Uuid,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.core.database import Base
 
@@ -69,5 +68,10 @@ class DataSource(Base):
 
     price_history = relationship(
     "PriceHistory",
+    back_populates="data_source",
+    )
+
+    financial_metrics = relationship(
+    "FinancialMetric",
     back_populates="data_source",
     )

@@ -64,3 +64,9 @@ class Company(Base):
     back_populates="company",
     cascade="all, delete-orphan",
     )
+
+    financial_metrics = relationship(
+    "FinancialMetric",
+    back_populates="company",
+    cascade="all, delete-orphan",
+    )

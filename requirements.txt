@@ -7,3 +7,4 @@ psycopg[binary]
 alembic
 pytest
 httpx2
+numpy==2.5.5

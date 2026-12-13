@@ -12,7 +12,9 @@ from backend.app.api.routes import (
     data_sources,
     price_history,
     market_data,
-    stock_discovery
+    stock_discovery,
+    financial_metrics,
+    quantitative_analysis
 )
 from backend.app.core.config import get_settings
 import logging
@@ -70,7 +72,8 @@ app.include_router(
     prefix="/api/v1/stock-discovery",
     tags=["Stock Discovery"],
 )
-
+app.include_router(financial_metrics.router)
+app.include_router(quantitative_analysis.router)
 
 
 @app.get("/", tags=["General"])

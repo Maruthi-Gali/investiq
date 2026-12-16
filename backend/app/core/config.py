@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     INDIA_STOCK_DISCOVERY_PROVIDER: str = "MOCK"
     US_STOCK_DISCOVERY_PROVIDER: str = "MOCK"
 
+    # Vector Database Configuration
+    QDRANT_STORAGE_PATH: str = "storage/qdrant"
+    QDRANT_COLLECTION_NAME: str = "investiq_documents"
+    QDRANT_VECTOR_SIZE: int = 384
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

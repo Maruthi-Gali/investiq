@@ -75,3 +75,8 @@ class DataSource(Base):
     "FinancialMetric",
     back_populates="data_source",
     )
+
+    documents = relationship(
+    "Document",
+    back_populates="data_source",
+    )

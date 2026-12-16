@@ -14,7 +14,8 @@ from backend.app.api.routes import (
     market_data,
     stock_discovery,
     financial_metrics,
-    quantitative_analysis
+    quantitative_analysis,
+    documents,
 )
 from backend.app.core.config import get_settings
 import logging
@@ -22,6 +23,9 @@ import logging
 from contextlib import asynccontextmanager
 
 from backend.app.core.logging_config import setup_logging
+
+from backend.app.integrations.embeddings.mock import MockEmbeddingProvider
+from backend.app.integrations.vector_store.qdrant_store import QdrantVectorStore
 
 
 setup_logging()
@@ -33,9 +37,21 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     logger.info("InvestIQ application starting")
 
-    yield
+    settings = get_settings()
 
-    logger.info("InvestIQ application shutting down")
+    app.state.embedding_provider = MockEmbeddingProvider(
+        dimensions=settings.QDRANT_VECTOR_SIZE
+    )
+
+    app.state.vector_store = QdrantVectorStore(
+        storage_path=settings.QDRANT_STORAGE_PATH
+    )
+
+    try:
+        yield
+    finally:
+        app.state.vector_store.close()
+        logger.info("InvestIQ application shutting down")
 
 
 settings = get_settings()
@@ -74,6 +90,7 @@ app.include_router(
 )
 app.include_router(financial_metrics.router)
 app.include_router(quantitative_analysis.router)
+app.include_router(documents.router)
 
 
 @app.get("/", tags=["General"])

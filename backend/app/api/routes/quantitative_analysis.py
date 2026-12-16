@@ -35,7 +35,7 @@ def get_quantitative_analysis(
     try:
         if start_date and end_date and start_date > end_date:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="start_date cannot be later than end_date.",
             )
 
@@ -121,7 +121,7 @@ def get_quantitative_analysis(
 
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         )
 

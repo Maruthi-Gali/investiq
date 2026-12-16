@@ -42,6 +42,21 @@ from backend.app.schemas.quantitative_analysis import (
     QuantitativeAnalysisResponse,
 )
 
+from backend.app.schemas.document import (
+    DocumentCreate,
+    DocumentUpdate,
+    DocumentResponse,
+    DocumentProcessingResponse,
+)
+
+
+from backend.app.schemas.document_retrieval import (
+    DocumentSearchRequest,
+    RetrievedDocumentChunk,
+    DocumentSearchResponse,
+)
+
+
 __all__ = [
     "CompanyCreate",
     "CompanyResponse",
@@ -63,4 +78,11 @@ __all__ = [
     "FinancialMetricResponse",
     "DailyReturnResponse",
     "QuantitativeAnalysisResponse",
+    "DocumentCreate",
+    "DocumentUpdate",
+    "DocumentResponse",
+    "DocumentProcessingResponse",
+    "DocumentSearchRequest",
+    "RetrievedDocumentChunk",
+    "DocumentSearchResponse",
 ]
